@@ -1,4 +1,4 @@
-# Hub Cliente Institucional · Blockfinity Advisors · Blockfinity Advisors
+# Hub Cliente Institucional · Blockfinity Advisors
 
 MVP del portal privado para instituciones cliente, pensado para correr en un **cPanel compartido**:
 Laravel 12 (PHP 8.2+), MySQL, Vue 3 con Inertia y CSS Modules (sin Tailwind), sin Node, Redis ni procesos persistentes en el servidor.
