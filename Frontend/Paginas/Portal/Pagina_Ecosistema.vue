@@ -14,8 +14,8 @@ const Productos_Visibles = computed(() => Propiedades.Productos.filter((Producto
 const Texto_Nivel = computed(() => {
     const { Nivel_Actual, Nivel_Siguiente, Servicios_Faltantes } = Propiedades.Nivel_Alianza;
     return Nivel_Siguiente
-        ? `${Nivel_Actual.Nombre} · ${Servicios_Faltantes} producto${Servicios_Faltantes === 1 ? '' : 's'} más para ${Nivel_Siguiente.Nombre}`
-        : `${Nivel_Actual.Nombre} · todos los beneficios activos`;
+        ? `Nivel ${Nivel_Actual.Nombre} · ${Servicios_Faltantes === 1 ? 'falta' : 'faltan'} ${Servicios_Faltantes} para el nivel ${Nivel_Siguiente.Nombre}`
+        : `Nivel ${Nivel_Actual.Nombre} · todos los beneficios activos`;
 });
 </script>
 

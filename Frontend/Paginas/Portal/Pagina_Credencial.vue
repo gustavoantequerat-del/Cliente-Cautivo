@@ -9,14 +9,27 @@ const Propiedades = defineProps({ Tarjeta: Object, Nivel_Alianza: Object, Videos
 const Contratados = computed(() => Math.min(Propiedades.Nivel_Alianza.Servicios_Contratados, Propiedades.Nivel_Alianza.Servicios_Para_Premium));
 const Porcentaje_Nivel = computed(() => Math.round((Contratados.value / Propiedades.Nivel_Alianza.Servicios_Para_Premium) * 100));
 const Esta_Alcanzado = (Nivel) => Propiedades.Nivel_Alianza.Servicios_Contratados >= Nivel.Servicios_Minimos;
+const Plural = (Cantidad, Singular, Plural_Texto) => (Cantidad === 1 ? Singular : Plural_Texto);
+// "1 PRODUCTO ACTIVO", "2 PRODUCTOS ACTIVOS", "3 O MÁS PRODUCTOS ACTIVOS"
 const Texto_Requisito = (Nivel) => (Nivel === Propiedades.Nivel_Alianza.Niveles.at(-1)
-    ? `${Nivel.Servicios_Minimos} O MÁS PRODUCTOS` : `${Nivel.Servicios_Minimos} PRODUCTO${Nivel.Servicios_Minimos === 1 ? '' : 'S'}`);
-// Ej. "1 producto más para Premium"
+    ? `${Nivel.Servicios_Minimos} O MÁS PRODUCTOS ACTIVOS`
+    : `${Nivel.Servicios_Minimos} ${Plural(Nivel.Servicios_Minimos, 'PRODUCTO ACTIVO', 'PRODUCTOS ACTIVOS')}`);
+// Ej. "Faltan 2 productos activos para llegar al nivel Premium"
+const Faltan_Para_Premium = computed(() => Math.max(0, Propiedades.Nivel_Alianza.Servicios_Para_Premium - Propiedades.Nivel_Alianza.Servicios_Contratados));
+const Texto_Premium = computed(() => (Faltan_Para_Premium.value
+    ? `${Plural(Faltan_Para_Premium.value, 'Falta', 'Faltan')} ${Faltan_Para_Premium.value} ${Plural(Faltan_Para_Premium.value, 'producto activo', 'productos activos')} para llegar al nivel Premium`
+    : 'Su institución alcanzó el nivel Premium'));
+// Solo si el próximo nivel no es Premium (ese ya lo dice el texto de arriba)
 const Texto_Faltante = computed(() => {
     const { Nivel_Siguiente, Servicios_Faltantes } = Propiedades.Nivel_Alianza;
-    if (!Nivel_Siguiente) return '¡Su institución tiene todos los beneficios!';
-    return `${Servicios_Faltantes} producto${Servicios_Faltantes === 1 ? '' : 's'} más para ${Nivel_Siguiente.Nombre}`;
+    if (!Nivel_Siguiente || Nivel_Siguiente === Propiedades.Nivel_Alianza.Niveles.at(-1)) return null;
+    return `Próximo nivel: ${Nivel_Siguiente.Nombre}, con ${Servicios_Faltantes} ${Plural(Servicios_Faltantes, 'producto activo', 'productos activos')} más`;
 });
+// "Se desbloquea con 1 producto adicional"
+const Texto_Desbloqueo = (Nivel) => {
+    const Faltan = Nivel.Servicios_Minimos - Propiedades.Nivel_Alianza.Servicios_Contratados;
+    return `Se desbloquea con ${Faltan} ${Plural(Faltan, 'producto adicional', 'productos adicionales')}`;
+};
 </script>
 
 <template>
@@ -55,10 +68,10 @@ const Texto_Faltante = computed(() => {
     <section class="card stack">
         <div class="row between">
             <div class="row"><span class="burbuja burbuja-ambar"><Componente_Icono Nombre="estrella" /></span><h2>Niveles de alianza</h2></div>
-            <span class="badge badge-blue">{{ Contratados }} de {{ Nivel_Alianza.Servicios_Para_Premium }} productos activos para Premium</span>
+            <span class="badge badge-blue">{{ Texto_Premium }}</span>
         </div>
         <div class="barra"><span :style="{ width: Porcentaje_Nivel + '%' }" /></div>
-        <strong :class="$style.next">{{ Texto_Faltante }}</strong>
+        <strong v-if="Texto_Faltante" :class="$style.next">{{ Texto_Faltante }}</strong>
         <div :class="$style.levels" class="escalonado">
             <article v-for="Nivel in Nivel_Alianza.Niveles" :key="Nivel.Clave"
                 :class="[$style.level, Nivel.Clave === Nivel_Alianza.Nivel_Actual.Clave ? $style.actual : !Esta_Alcanzado(Nivel) && $style.bloqueado]">
@@ -67,7 +80,7 @@ const Texto_Faltante = computed(() => {
                 <span :class="$style.tag">
                     <template v-if="Nivel.Clave === Nivel_Alianza.Nivel_Actual.Clave">Su nivel actual</template>
                     <template v-else-if="Esta_Alcanzado(Nivel)">Incluido</template>
-                    <template v-else><Componente_Icono Nombre="candado" :Tamano="12" /> Se desbloquea en {{ Nivel.Nombre }}</template>
+                    <template v-else><Componente_Icono Nombre="candado" :Tamano="12" /> {{ Texto_Desbloqueo(Nivel) }}</template>
                 </span>
                 <ul :class="$style.benefits">
                     <li v-for="Beneficio in Nivel.Beneficios" :key="Beneficio">

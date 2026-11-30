@@ -38,7 +38,7 @@ const Beneficios = [
                 <h1 :class="$style.nombre"><span>Hub</span> Cliente Institucional</h1>
                 <Componente_Marca_Blockfinity Grande />
                 <p :class="$style.explicacion">
-                    El espacio de su institución con Blockfinity Advisors: productos del ecosistema, formación para su equipo,
+                    El espacio dedicado con Blockfinity Advisors: productos del ecosistema, formación para su equipo,
                     reportes de Research y su credencial verificable, en un solo lugar.
                 </p>
             </div>

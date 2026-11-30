@@ -20,7 +20,9 @@ const Productos_Activos = computed(() => Math.min(Propiedades.Nivel_Alianza.Serv
 const Porcentaje_Nivel = computed(() => Math.round((Productos_Activos.value / Propiedades.Nivel_Alianza.Servicios_Para_Premium) * 100));
 const Texto_Faltante = computed(() => {
     const { Nivel_Siguiente, Servicios_Faltantes } = Propiedades.Nivel_Alianza;
-    return Nivel_Siguiente ? `${Servicios_Faltantes} producto${Servicios_Faltantes === 1 ? '' : 's'} más para ${Nivel_Siguiente.Nombre}` : 'Todos los beneficios activos';
+    return Nivel_Siguiente
+        ? `${Servicios_Faltantes === 1 ? 'Falta' : 'Faltan'} ${Servicios_Faltantes} para el nivel ${Nivel_Siguiente.Nombre}`
+        : 'Todos los beneficios activos';
 });
 const Formatear_Moneda = (Moneda) => (Moneda === 'BOB' ? 'Bs' : Moneda);
 </script>

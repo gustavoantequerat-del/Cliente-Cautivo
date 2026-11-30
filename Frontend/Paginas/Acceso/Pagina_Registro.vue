@@ -23,7 +23,7 @@ const Filtrar_Telefono = (Evento) => { Formulario.telefono = Evento.target.value
             <div class="stack" :class="$style.tight">
                 <span :class="$style.paso">Registro · menos de un minuto</span>
                 <h2 :class="$style.cta">
-                    Cree su cuenta en el portal de Cliente Institucional de <span>Blockfinity Advisors</span>
+                    Cree su cuenta en el portal dedicado de Cliente Institucional de <span>Blockfinity Advisors</span>
                     para <span>{{ Institucion.Nombre }}</span>
                 </h2>
                 <p class="muted" :class="$style.small">¿Ya tiene cuenta aquí? <Link href="/login">Ingrese</Link>.</p>

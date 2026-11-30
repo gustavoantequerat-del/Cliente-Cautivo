@@ -197,11 +197,11 @@ El único incentivo es el nivel de la institución, según cuántos productos de
 
 | Nivel | Productos activos | Credencial | Beneficios |
 |---|---|---|---|
-| **Cliente Explorador** | 1 | Plomo | Webinars abiertos, prueba guiada de una herramienta, soporte local en 24 h |
-| **Aliado Institucional** | 2 | Azul | Webinar trimestral exclusivo, 3 cupos para el Foro, ejecutiva de cuenta asignada |
-| **Premium** | 3 o más | Azul marino y plata | Research a medida y benchmark, mesa cerrada con reguladores, línea prioritaria y comité trimestral |
+| **Cliente Explorador** | 1 | Plomo | Webinars abiertos, prueba guiada de la Suite de herramientas de Blockfinity Advisors, soporte local en 24 h |
+| **Aliado Institucional** | 2 | Azul | Webinar trimestral exclusivo para su entidad, 3 cupos para el Foro Anual de Activos Digitales, asesor dedicado por cuenta asignada |
+| **Premium** | 3 o más | Azul marino y plata | Research a medida según su necesidad, 5 accesos preferenciales al Foro Anual de Activos Digitales, tarifa de descuento en paquetes Nexum |
 
-En **Credencial y beneficios** se ve el avance ("2 de 3 productos activos para Premium", "1 producto más para Premium") y los beneficios que aún se desbloquean. Nombres, umbrales y beneficios se ajustan en `config/Configuracion_Portal.php`.
+En **Credencial y beneficios** se ve el avance ("Falta 1 producto activo para llegar al nivel Premium", "Se desbloquea con 1 producto adicional") y los beneficios que aún se desbloquean. Nombres, umbrales y beneficios se ajustan en `config/Configuracion_Portal.php`.
 
 ---
 
