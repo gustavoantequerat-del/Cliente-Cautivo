@@ -3,13 +3,26 @@ import { Head } from '@inertiajs/vue3';
 import Componente_Encabezado_Pagina from '../../Componentes/Componente_Encabezado_Pagina.vue';
 import Componente_Estado_Vacio from '../../Componentes/Componente_Estado_Vacio.vue';
 import Componente_Icono from '../../Componentes/Componente_Icono.vue';
+import Componente_Reproductor_Video from '../../Componentes/Componente_Reproductor_Video.vue';
 
-defineProps({ Mis_Certificados: Array, Certificados_Del_Equipo: Array });
+defineProps({ Mis_Certificados: Array, Certificados_Del_Equipo: Array, Tutorial: Object });
 </script>
 
 <template>
     <Head title="Mis acreditaciones" />
     <Componente_Encabezado_Pagina Icono="certificado" Titulo="Mis acreditaciones" Introduccion="Sus certificados con Blockfinity, listos para ver y compartir." />
+
+    <!-- Video tutorial (CMS → Configuración), ej. cómo crear la wallet para recibir las acreditaciones -->
+    <section v-if="Tutorial" :class="$style.tutorial" aria-labelledby="titulo-tutorial">
+        <div :class="$style.tutorialTexto">
+            <span :class="$style.tutorialEtiqueta"><Componente_Icono Nombre="reproducir" :Tamano="14" />Video tutorial</span>
+            <h2 id="titulo-tutorial" :class="$style.tutorialTitulo">{{ Tutorial.Titulo }}</h2>
+            <p v-if="Tutorial.Texto" :class="$style.tutorialDescripcion">{{ Tutorial.Texto }}</p>
+        </div>
+        <div :class="$style.tutorialVideo">
+            <Componente_Reproductor_Video :Url_Embebida="Tutorial.Url_Embebida" :Titulo="Tutorial.Titulo" :Proveedor="Tutorial.Proveedor" />
+        </div>
+    </section>
 
     <Componente_Estado_Vacio v-if="!Mis_Certificados.length" Icono="certificado" Texto="Aún no tiene certificados" />
     <div v-else class="grid-3 escalonado">
@@ -46,6 +59,18 @@ defineProps({ Mis_Certificados: Array, Certificados_Del_Equipo: Array });
 </template>
 
 <style module>
+.tutorial {
+  display: flex; flex-wrap: wrap; gap: 24px; align-items: center; padding: 24px; border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--blue-50) 0%, var(--blue-100) 100%); border: 1px solid var(--blue-100);
+}
+.tutorialTexto { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.tutorialEtiqueta {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; background: var(--navy-950); color: #fff;
+}
+.tutorialTitulo { font-size: 22px; }
+.tutorialDescripcion { font-size: 14px; color: var(--text-2); line-height: 1.6; }
+.tutorialVideo { flex: 999 1 420px; min-width: 0; }
 .certificate {
   position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: var(--radius-lg);
   background: linear-gradient(160deg, #FFFFFF 0%, var(--blue-50) 100%); border: 1px solid var(--line); box-shadow: var(--shadow);

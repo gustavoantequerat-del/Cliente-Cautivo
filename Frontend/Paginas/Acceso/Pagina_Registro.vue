@@ -8,8 +8,6 @@ import Componente_Icono from '../../Componentes/Componente_Icono.vue';
 
 // Registro con el link de una institución: crea una cuenta de usuario institucional solo en esa institución
 const Propiedades = defineProps({ Institucion: Object, Codigo_Registro: String });
-// "S.A." ya termina en punto: se evita "S.A.."
-const Nombre_Institucion = computed(() => (Propiedades.Institucion?.Nombre ?? '').replace(/\.$/, ''));
 const Formulario = useForm({ nombre: '', email: '', area: '', cargo: '', telefono: '', password: '', password_confirmation: '' });
 const Contrasenas_Distintas = computed(() => Formulario.password_confirmation && Formulario.password !== Formulario.password_confirmation);
 const Registrar = () => Formulario.post(`/registro/${Propiedades.Codigo_Registro}`, { onFinish: () => Formulario.reset('password', 'password_confirmation') });
@@ -19,14 +17,16 @@ const Filtrar_Telefono = (Evento) => { Formulario.telefono = Evento.target.value
 </script>
 
 <template>
-    <Head :title="Institucion ? `Registro · ${Institucion.Nombre}` : 'Registro'" />
-    <Plantilla_Acceso :Antetitulo="Institucion ? 'Invitación' : 'Portal Cliente'"
-                      :Titulo="Institucion ? `Cree su cuenta en el portal de ${Nombre_Institucion}.` : 'Todo su trabajo con Blockfinity, en un solo lugar.'"
-                      :Url_Logo_Institucion="Institucion?.Url_Logo">
+    <Head :title="Institucion ? `Crear cuenta · ${Institucion.Nombre}` : 'Crear cuenta'" />
+    <Plantilla_Acceso :Nombre_Institucion="Institucion?.Nombre" :Url_Logo_Institucion="Institucion?.Url_Logo">
         <template v-if="Institucion">
             <div class="stack" :class="$style.tight">
-                <h2 :class="$style.h">Crear mi cuenta</h2>
-                <p class="muted">Para <strong>{{ Nombre_Institucion }}</strong>. Si ya tiene cuenta aquí, <Link href="/login">ingrese</Link>.</p>
+                <span :class="$style.paso">Registro · menos de un minuto</span>
+                <h2 :class="$style.cta">
+                    Cree su cuenta en el portal de Cliente Institucional de <span>Blockfinity Advisors</span>
+                    para <span>{{ Institucion.Nombre }}</span>
+                </h2>
+                <p class="muted" :class="$style.small">¿Ya tiene cuenta aquí? <Link href="/login">Ingrese</Link>.</p>
             </div>
             <form class="stack" novalidate @submit.prevent="Registrar">
                 <div class="field">
@@ -69,7 +69,7 @@ const Filtrar_Telefono = (Evento) => { Formulario.telefono = Evento.target.value
                 </div>
                 <button class="btn btn-primary" :class="$style.full" type="submit" :disabled="Formulario.processing || Contrasenas_Distintas">
                     <Componente_Icono :Nombre="Formulario.processing ? 'cargando' : 'agregar'" :Tamano="18" :class="Formulario.processing && 'girando'" />
-                    {{ Formulario.processing ? 'Creando su cuenta…' : 'Crear mi cuenta' }}
+                    {{ Formulario.processing ? 'Creando su cuenta…' : 'Crear mi cuenta ahora' }}
                 </button>
             </form>
             <p :class="$style.foot"><Componente_Icono Nombre="candado" :Tamano="16" />Su cuenta y sus datos son solo de esta institución.</p>
@@ -84,7 +84,11 @@ const Filtrar_Telefono = (Evento) => { Formulario.telefono = Evento.target.value
 </template>
 
 <style module>
-.tight { gap: 6px; }
+.tight { gap: 8px; }
+.paso { align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy-700); background: var(--blue-100); padding: 5px 10px; border-radius: 999px; }
+.cta { font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; }
+.cta span { color: var(--navy-700); }
+.small { font-size: 14px; }
 .h { font-size: 28px; }
 .pair { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
 .full { width: 100%; min-height: 52px; font-size: 16px; }

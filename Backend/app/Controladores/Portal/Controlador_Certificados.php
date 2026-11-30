@@ -3,7 +3,9 @@
 namespace App\Controladores\Portal;
 
 use App\Modelos\Modelo_Certificado;
+use App\Modelos\Modelo_Configuracion;
 use App\Modelos\Modelo_Registro_Auditoria;
+use App\Servicios\Servicio_Enlaces_Video;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
@@ -31,7 +33,22 @@ class Controlador_Certificados
             'Certificados_Del_Equipo' => $Usuario->Es_Administrador_Delegado()
                 ? Modelo_Certificado::Visibles_Para_Usuario($Usuario)->where('usuario_id', '!=', $Usuario->id)->with('Usuario')->latest()->get()->map($Formatear)
                 : null,
+            'Tutorial' => $this->Armar_Tutorial(),
         ]);
+    }
+
+    /** Video tutorial configurable en CMS → Configuración; si no hay un enlace de video válido, no se muestra */
+    private function Armar_Tutorial(): ?array
+    {
+        $Video = Servicio_Enlaces_Video::Analizar_Enlace(Modelo_Configuracion::Obtener_Valor('tutorial_acreditaciones_video'));
+        $Url_Embebida = Servicio_Enlaces_Video::Construir_Url_Embebida($Video['Proveedor'] ?? null, $Video['Id'] ?? null, $Video['Hash'] ?? null);
+
+        return $Url_Embebida ? [
+            'Titulo' => Modelo_Configuracion::Obtener_Valor('tutorial_acreditaciones_titulo') ?: 'Video tutorial',
+            'Texto' => Modelo_Configuracion::Obtener_Valor('tutorial_acreditaciones_texto'),
+            'Url_Embebida' => $Url_Embebida,
+            'Proveedor' => $Video['Proveedor'],
+        ] : null;
     }
 
     /** El PDF se abre en el navegador (es del usuario: puede guardarlo y compartirlo) */

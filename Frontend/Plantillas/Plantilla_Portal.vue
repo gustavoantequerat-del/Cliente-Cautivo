@@ -65,7 +65,7 @@ const Cerrar_Sesion = () => router.post('/logout');
                 </button>
             </div>
             <div :class="$style.account">
-                <span :class="$style.accountLabel">PORTAL CLIENTE</span>
+                <span :class="$style.accountLabel">HUB CLIENTE INSTITUCIONAL</span>
                 <span :class="$style.accountName">{{ Institucion_Actual?.Nombre }}</span>
                 <span :class="$style.role">{{ Usuario_Actual?.Nombre_Rol }}</span>
             </div>

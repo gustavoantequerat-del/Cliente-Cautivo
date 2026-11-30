@@ -1,4 +1,4 @@
-# Portal Cliente Cautivo · Blockfinity Advisors
+# Hub Cliente Institucional · Blockfinity Advisors · Blockfinity Advisors
 
 MVP del portal privado para instituciones cliente, pensado para correr en un **cPanel compartido**:
 Laravel 12 (PHP 8.2+), MySQL, Vue 3 con Inertia y CSS Modules (sin Tailwind), sin Node, Redis ni procesos persistentes en el servidor.
@@ -178,6 +178,9 @@ El superadmin o el usuario ejecutivo los suben en **CMS → Certificados**: pers
 La persona lo ve en **Mis acreditaciones** (puede abrirlo y guardarlo, porque es suyo) junto con el puntaje que obtuvo.
 Su administrador delegado ve los certificados de todo su equipo.
 
+
+**Video tutorial en "Mis acreditaciones"** (ej. cómo crear la wallet de MetaMask): en CMS → Configuración edite
+*Acreditaciones · enlace del video tutorial* (Drive, YouTube o Vimeo), además del título y el texto. Si el enlace está vacío, el recuadro no aparece.
 ---
 
 ## Marca de cada institución

@@ -18,7 +18,7 @@ async function Resolver_Pagina(Nombre_Pagina) {
 }
 
 createInertiaApp({
-    title: (Titulo) => (Titulo ? `${Titulo} · Portal Cliente` : 'Portal Cliente · Blockfinity'),
+    title: (Titulo) => (Titulo ? `${Titulo} · Hub Cliente Institucional` : 'Hub Cliente Institucional · Blockfinity Advisors'),
     resolve: Resolver_Pagina,
     setup({ el, App, props, plugin }) {
         createApp({ render: () => h(App, props) }).use(plugin).mount(el);

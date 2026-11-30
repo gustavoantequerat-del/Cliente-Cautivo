@@ -2,6 +2,7 @@
 
 namespace Tests\Funcionales;
 
+use App\Modelos\Modelo_Configuracion;
 use App\Modelos\Modelo_Certificado;
 use App\Modelos\Modelo_Usuario;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -72,5 +73,20 @@ class Prueba_Certificados_Y_Marca extends Caso_Prueba_Base
             'nombre' => $Institucion->nombre, 'identificador' => $Institucion->identificador, 'color_primario' => '#0E6B4F',
             'color_secundario' => '#F2C94C', 'ruta_logo' => UploadedFile::fake()->create('logo.svg', 5, 'image/svg+xml'),
         ])->assertSessionHasErrors('ruta_logo');
+    }
+
+    #[Test]
+    public function El_Video_Tutorial_De_Acreditaciones_Se_Configura_En_El_Cms(): void
+    {
+        $Usuario = $this->Crear_Cliente(null, Modelo_Usuario::Rol_Usuario_Institucional);
+        $this->actingAs($Usuario)->get('/certificados')->assertInertia(fn (Pagina_Inertia $Pagina) => $Pagina->where('Tutorial', null));
+
+        $Ajuste = Modelo_Configuracion::where('clave', 'tutorial_acreditaciones_video')->firstOrFail();
+        $this->actingAs($this->Crear_Superadmin())->post("/admin/configuracion/{$Ajuste->id}", ['valor' => 'https://drive.google.com/file/d/1AbCdEfGhIjKlMnOp/view'])
+            ->assertRedirect('/admin/configuracion');
+
+        $this->actingAs($Usuario)->get('/certificados')->assertInertia(fn (Pagina_Inertia $Pagina) => $Pagina
+            ->where('Tutorial.Titulo', 'Cree su wallet de MetaMask')
+            ->where('Tutorial.Url_Embebida', 'https://drive.google.com/file/d/1AbCdEfGhIjKlMnOp/preview'));
     }
 }
